@@ -1,0 +1,32 @@
+{
+  "name": "siatguard-bolivia",
+  "version": "1.0.0",
+  "description": "Validador offline y exportador RCV / Form. 110 RC-IVA / Excel (.xls) para facturas XML SIAT del Servicio de Impuestos Nacionales (Bolivia), sin dependencias externas.",
+  "main": "src/siatEngine.js",
+  "bin": {
+    "siatguard": "bin/siatguard.js"
+  },
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "demo": "node bin/siatguard.js --demo",
+    "sync-public": "node -e \"require('fs').copyFileSync('src/siatEngine.js','public/siatEngine.js')\""
+  },
+  "keywords": [
+    "bolivia",
+    "siat",
+    "sin",
+    "impuestos-nacionales",
+    "rcv",
+    "form-110",
+    "rc-iva",
+    "credito-fiscal",
+    "xml",
+    "contabilidad"
+  ],
+  "author": "Jhon Silva",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}

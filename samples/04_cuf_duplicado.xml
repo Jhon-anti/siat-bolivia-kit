@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<facturaComputarizadaCompraVenta xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <cabecera>
+    <nitEmisor>1020304021</nitEmisor>
+    <razonSocialEmisor>DISTRIBUIDORA ANDINA DE EQUIPOS S.R.L.</razonSocialEmisor>
+    <numeroFactura>1482</numeroFactura>
+    <cuf>1A2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E6F708192A30001</cuf>
+    <cufd>B102938475610293847561029384</cufd>
+    <fechaEmision>2026-12-04T10:15:22.410</fechaEmision>
+    <nombreRazonSocial>COMERCIAL ALTIPLANO S.R.L.</nombreRazonSocial>
+    <codigoTipoDocumentoIdentidad>5</codigoTipoDocumentoIdentidad>
+    <numeroDocumento>4892103017</numeroDocumento>
+    <montoTotal>1500.00</montoTotal>
+    <montoTotalSujetoIva>1500.00</montoTotalSujetoIva>
+    <descuentoAdicional>0</descuentoAdicional>
+    <codigoExcepcion>0</codigoExcepcion>
+  </cabecera>
+</facturaComputarizadaCompraVenta>

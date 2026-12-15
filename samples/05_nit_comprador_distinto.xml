@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<facturaElectronicaCompraVenta xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <cabecera>
+    <nitEmisor>2048192013</nitEmisor>
+    <razonSocialEmisor>IMPORTADORA ILLIMANI &amp; ASOCIADOS S.A.</razonSocialEmisor>
+    <numeroFactura>775</numeroFactura>
+    <cuf>5E6F708192A3B4C5D6E7F8091A2B3C4D5E6F708192A3B4C5D6E70005</cuf>
+    <cufd>E502938475610293847561029388</cufd>
+    <fechaEmision>2026-12-10T11:05:33.900</fechaEmision>
+    <nombreRazonSocial>EMPRESA TERCERA S.R.L.</nombreRazonSocial>
+    <codigoTipoDocumentoIdentidad>5</codigoTipoDocumentoIdentidad>
+    <numeroDocumento>7788990011</numeroDocumento>
+    <montoTotal>820.00</montoTotal>
+    <montoTotalSujetoIva>820.00</montoTotalSujetoIva>
+    <descuentoAdicional>0</descuentoAdicional>
+    <codigoExcepcion>0</codigoExcepcion>
+  </cabecera>
+</facturaElectronicaCompraVenta>

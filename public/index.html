@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIATGuard Bolivia v1.0.0 — Validador Offline de Facturas XML SIAT (RCV y Form. 110)</title>
+  <meta name="description" content="Valida lotes de facturas electrónicas XML SIAT (SIN Bolivia) 100% offline en tu navegador. Calcula 13% Crédito Fiscal IVA, detecta CUF duplicados, NIT distinto y facturas vencidas >120 días para Form. 110, y exporta CSV RCV y Excel.">
+  <style>
+    :root {
+      --bg-page: #F4F7FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EDF2F7;
+      --bg-header: #0B1F33;
+      --ink-primary: #0B1F33;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --ink-inverse: #FFFFFF;
+      --brand: #0F4C81;
+      --brand-hover: #0B3A63;
+      --brand-soft: #E8F1FA;
+      --valid-ink: #14532D;
+      --valid-bg: #DCFCE7;
+      --valid-border: #86EFAC;
+      --warn-ink: #78350F;
+      --warn-bg: #FEF3C7;
+      --warn-border: #FCD34D;
+      --error-ink: #991B1B;
+      --error-bg: #FEE2E2;
+      --error-border: #FCA5A5;
+      --border-default: #CBD5E1;
+      --border-strong: #94A3B8;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(11, 31, 51, 0.06);
+      --shadow-md: 0 6px 20px rgba(11, 31, 51, 0.08);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tricolor-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #B91C1C 0%, #B91C1C 33.3%, #D97706 33.3%, #D97706 66.6%, #047857 66.6%, #047857 100%);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-header);
+      color: var(--ink-inverse);
+      padding: 12px 18px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 var(--radius-sm) 0;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .header-dark :focus-visible {
+      outline: 3px solid #FCD34D;
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-header);
+      color: var(--ink-inverse);
+      padding: 22px 0 26px;
+      border-bottom: 1px solid #1E3A5F;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-inverse);
+    }
+
+    .version-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background-color: #163759;
+      color: #E2E8F0;
+      border: 1px solid #355C85;
+      border-radius: var(--radius-sm);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: #DCE7F3;
+      max-width: 68ch;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 9px 14px;
+      background-color: #103329;
+      color: #ECFDF5;
+      border: 1px solid #34D399;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.2;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: var(--ink-inverse);
+      border-color: var(--brand);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .btn-success {
+      background-color: #047857;
+      color: var(--ink-inverse);
+      border-color: #047857;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background-color: #065F46;
+      border-color: #065F46;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--ink-inverse);
+      border-color: #6488AE;
+    }
+
+    .btn-outline-light:hover:not(:disabled) {
+      background-color: #163759;
+      border-color: #94B2D1;
+    }
+
+    .btn-amber {
+      background-color: #B45309;
+      color: var(--ink-inverse);
+      border-color: #B45309;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background-color: #92400E;
+    }
+
+    /* Main Workspace */
+    main {
+      padding: 24px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+    }
+
+    .panel-title {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .panel-desc {
+      margin: 0 0 18px;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Dropzone + Demo Toolbar */
+    .ingest-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      min-height: 176px;
+      padding: 22px;
+      background-color: #F8FAFC;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dropzone.is-dragover {
+      background-color: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    .dropzone-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .dropzone-hint {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    .dropzone-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .demo-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+    }
+
+    .demo-box h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .demo-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Config Form */
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-default);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .field input,
+    .field select {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--ink-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .field-help {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* Status Live Region */
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--brand-soft);
+      border: 1px solid #93C5FD;
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .kpi-value.is-money {
+      color: #065F46;
+    }
+
+    .kpi-sub {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Export & Filter Toolbar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--bg-header);
+      color: var(--ink-inverse);
+      border-color: var(--bg-header);
+    }
+
+    .search-input {
+      min-height: 44px;
+      min-width: 220px;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      background-color: var(--bg-surface);
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      background-color: #EFF4F9;
+      color: var(--ink-primary);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-default);
+      background-color: var(--bg-surface);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #FAFCFE;
+    }
+
+    tbody tr.row-rejected {
+      background-color: #FFF7F7;
+    }
+
+    tbody td {
+      padding: 11px 10px;
+      vertical-align: top;
+      color: var(--ink-primary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+
+    .cuf-cell {
+      max-width: 170px;
+      word-break: break-all;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .meta-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-valid {
+      background-color: var(--valid-bg);
+      color: var(--valid-ink);
+      border: 1px solid var(--valid-border);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-border);
+    }
+
+    .badge-error {
+      background-color: var(--error-bg);
+      color: var(--error-ink);
+      border: 1px solid var(--error-border);
+    }
+
+    .alert-list {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alert-item {
+      font-size: 0.8125rem;
+      padding: 5px 8px;
+      border-radius: 4px;
+      line-height: 1.35;
+    }
+
+    .alert-item.is-error {
+      background-color: var(--error-bg);
+      color: var(--error-ink);
+      border-left: 3px solid #B91C1C;
+    }
+
+    .alert-item.is-warning {
+      background-color: var(--warn-bg);
+      color: var(--warn-ink);
+      border-left: 3px solid #B45309;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--ink-secondary);
+    }
+
+    /* License CTA Section */
+    .license-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+
+    .license-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .plan-card {
+      padding: 20px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background-color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .plan-card.featured {
+      background-color: #FFFFFF;
+      border: 2px solid var(--brand);
+    }
+
+    .plan-name {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .plan-price {
+      margin: 4px 0 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .plan-price span {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .plan-features {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 31, 51, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 900;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      padding: 24px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .qr-steps {
+      margin: 14px 0 18px;
+      padding: 16px 18px 16px 34px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .plan-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .plan-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .plan-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    footer {
+      padding: 20px 0 36px;
+      border-top: 1px solid var(--border-default);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .ingest-grid,
+      .config-grid,
+      .kpi-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ingest-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .config-grid,
+      .kpi-grid,
+      .pricing-grid,
+      .plan-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <header class="site-header header-dark">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-title-row">
+            <h1>SIATGuard Bolivia</h1>
+            <span class="version-tag">v1.0.0</span>
+          </div>
+          <p class="subtitle">
+            Validador de facturas XML SIAT (SIN Bolivia), cálculo de 13% Crédito Fiscal IVA, control Form. 110 (120 días) y exportación a RCV CSV y Excel.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-open-license-top" class="btn btn-outline-light">
+            Licencia Pro / Estudio (QR Simple)
+          </button>
+        </div>
+      </div>
+
+      <div class="privacy-badge" role="note">
+        <span aria-hidden="true">&#128274;</span>
+        <span>100% offline en tu navegador — cero subida a servidores, cero credenciales SIAT</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="panel" aria-labelledby="heading-upload">
+      <h2 id="heading-upload" class="panel-title">1. Cargar Facturas XML del SIAT y Parámetros Fiscales</h2>
+      <p class="panel-desc">
+        Procesa archivos XML de Compra-Venta, Servicio Básico o Tasa Cero directamente en tu dispositivo. Todo ocurre en la memoria local de tu navegador.
+      </p>
+
+      <div class="ingest-grid">
+        <div id="dropzone" class="dropzone" role="region" aria-label="Zona de carga de archivos XML SIAT">
+          <p class="dropzone-title">Arrastra aquí tus facturas <code>.xml</code> del SIAT</p>
+          <p class="dropzone-hint">
+            Soporta lotes múltiples de <code>facturaElectronica*</code> y <code>facturaComputarizada*</code> (UTF-8, CDATA, namespaces).
+          </p>
+          <div class="dropzone-actions">
+            <input id="xml-file-input" class="visually-hidden" type="file" accept=".xml,text/xml,application/xml" multiple>
+            <button type="button" id="btn-pick-files" class="btn btn-primary">
+              Seleccionar archivos .XML
+            </button>
+            <button type="button" id="btn-clear-batch" class="btn btn-secondary" disabled>
+              Limpiar lote
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-box">
+          <div>
+            <h3>¿Quieres probar ahora sin archivos?</h3>
+            <p class="panel-desc" style="margin-top:6px;margin-bottom:8px;">
+              Carga un lote realista de 6 XML bolivianos para ver cómo detecta errores reales antes de declarar:
+            </p>
+            <ul class="demo-list">
+              <li>1 Compra-Venta válida + 1 Servicio Básico con Tasas Aseo/Alumbrado</li>
+              <li>1 Tasa Cero (alerta 0% Crédito Fiscal) + 1 CUF duplicado</li>
+              <li>1 NIT comprador distinto + 1 factura &gt;120 días para Form. 110</li>
+            </ul>
+          </div>
+          <button type="button" id="btn-load-demo" class="btn btn-success">
+            Cargar 6 Facturas XML SIAT de Prueba (con alertas reales)
+          </button>
+        </div>
+      </div>
+
+      <div class="config-grid" aria-label="Parámetros de validación tributaria">
+        <div class="field">
+          <label for="input-target-nit">NIT / CI Comprador (opcional)</label>
+          <input id="input-target-nit" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 4892103017">
+          <span class="field-help">Detecta facturas emitidas a otro NIT/CI.</span>
+        </div>
+
+        <div class="field">
+          <label for="input-period">Periodo RCV (AAAA-MM)</label>
+          <input id="input-period" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 2026-12" maxlength="7">
+          <span class="field-help">Vacío = acepta cualquier mes/año.</span>
+        </div>
+
+        <div class="field">
+          <label for="input-form110-date">Fecha Ref. Form. 110 (120 días)</label>
+          <input id="input-form110-date" type="date">
+          <span class="field-help">Regla DS 21531 (máx. 120 días).</span>
+        </div>
+
+        <div class="field">
+          <label for="select-csv-sep">Separador de Exportación CSV</label>
+          <select id="select-csv-sep">
+            <option value=";">Punto y coma (;) — Excel Bolivia</option>
+            <option value="|">Barra vertical (|) — Carga SIAT</option>
+          </select>
+          <span class="field-help">Codificación UTF-8 con BOM para acentos.</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="live-status" class="status-banner" role="status" aria-live="polite">
+      Listo para analizar. Selecciona tus archivos XML o carga las 6 facturas de prueba.
+    </div>
+
+    <section aria-labelledby="heading-kpis">
+      <h2 id="heading-kpis" class="visually-hidden">Resumen Fiscal del Lote</h2>
+      <dl class="kpi-grid">
+        <div class="kpi-card">
+          <dt class="kpi-label">Facturas en Lote</dt>
+          <dd id="kpi-total-count" class="kpi-value">0</dd>
+          <p id="kpi-counts-sub" class="kpi-sub">0 válidas · 0 alertas · 0 rechazadas</p>
+        </div>
+
+        <div class="kpi-card">
+          <dt class="kpi-label">Total Compras Válidas RCV</dt>
+          <dd id="kpi-rcv-total" class="kpi-value">Bs 0.00</dd>
+          <p id="kpi-rcv-sub" class="kpi-sub">0 válidas para RCV</p>
+        </div>
+
+        <div class="kpi-card">
+          <dt class="kpi-label">Base Crédito Fiscal RCV</dt>
+          <dd id="kpi-rcv-base" class="kpi-value">Bs 0.00</dd>
+          <p class="kpi-sub">Excluye tasas, exentos y Tasa Cero</p>
+        </div>
+
+        <div class="kpi-card">
+          <dt class="kpi-label">Crédito Fiscal 13% RCV</dt>
+          <dd id="kpi-rcv-cf" class="kpi-value is-money">Bs 0.00</dd>
+          <p id="kpi-dup-sub" class="kpi-sub">0 grupos de CUF duplicados</p>
+        </div>
+
+        <div class="kpi-card">
+          <dt class="kpi-label">Crédito Fiscal Form. 110</dt>
+          <dd id="kpi-f110-cf" class="kpi-value is-money">Bs 0.00</dd>
+          <p id="kpi-f110-sub" class="kpi-sub">0 vigentes · 0 vencidas (&gt;120d)</p>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="heading-results">
+      <h2 id="heading-results" class="panel-title">2. Auditoría Detallada y Exportación RCV / Form. 110 / Excel</h2>
+      <p class="panel-desc">
+        Revisa alertas por CUF duplicado, NIT diferente, plazo de 120 días y facturas Tasa Cero antes de exportar tus planillas.
+      </p>
+
+      <div class="toolbar-row">
+        <div class="export-group" role="group" aria-label="Exportar reportes">
+          <button type="button" id="btn-export-rcv" class="btn btn-primary" disabled>
+            Exportar CSV Oficial SIAT (RCV)
+          </button>
+          <button type="button" id="btn-export-form110" class="btn btn-secondary" disabled>
+            Exportar Planilla Form. 110 (.csv)
+          </button>
+          <button type="button" id="btn-export-excel" class="btn btn-success" disabled>
+            Exportar Libro Excel (.xls)
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Todas (0)</button>
+          <button type="button" class="filter-btn" data-filter="valid" aria-pressed="false">Válidas (0)</button>
+          <button type="button" class="filter-btn" data-filter="alerts" aria-pressed="false">Con Alertas / Rechazadas (0)</button>
+          <label for="input-search" class="visually-hidden">Buscar factura por proveedor, NIT o CUF</label>
+          <input id="input-search" class="search-input" type="search" placeholder="Filtrar NIT, proveedor o N°...">
+        </div>
+      </div>
+
+      <div id="table-region" class="table-wrap" tabindex="0" aria-label="Tabla de facturas XML SIAT validadas">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">N°</th>
+              <th scope="col">Archivo / Modalidad</th>
+              <th scope="col">Proveedor (NIT / Razón Social)</th>
+              <th scope="col">Factura y Fecha</th>
+              <th scope="col">CUF / NIT Comprador</th>
+              <th scope="col" class="num">Total (Bs)</th>
+              <th scope="col" class="num">Tasas / Exento</th>
+              <th scope="col" class="num">Base IVA (Bs)</th>
+              <th scope="col" class="num">Crédito 13%</th>
+              <th scope="col">Estado y Alertas SIAT</th>
+            </tr>
+          </thead>
+          <tbody id="invoice-tbody">
+            <tr>
+              <td colspan="10" class="empty-state">
+                Aún no cargaste archivos XML. Haz clic en <strong>“Cargar 6 Facturas XML SIAT de Prueba (con alertas reales)”</strong> o arrastra tus XML aquí arriba.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="license-section" aria-labelledby="heading-license">
+      <div class="license-header">
+        <div>
+          <h2 id="heading-license" class="panel-title">Licencia Pro / Estudio Contable — Pago Único vía QR Simple Bolivia</h2>
+          <p class="panel-desc" style="margin-bottom:0;">
+            ¿Llevas contabilidad de empresas o múltiples NITs? Adquiere el paquete instalable offline (Web + CLI Windows/Mac/Linux) sin mensualidades mediante QR Simple en Takenos o Meru (0% comisión).
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan-card">
+          <div>
+            <h3 class="plan-name">Licencia Pro Individual</h3>
+            <p class="plan-price">180 BOB <span>pago único</span></p>
+            <ul class="plan-features" style="margin-top:12px;">
+              <li>Uso ilimitado 100% offline para un contador o contribuyente</li>
+              <li>Paquete CLI local (<code>siatguard</code>) + versión web portable sin internet</li>
+              <li>Exportación RCV (<code>;</code> y <code>|</code>), Form. 110 (120 días) y Excel <code>.xls</code> 3 hojas</li>
+              <li>Actualizaciones v1.x ante cambios de formato SIN/SIAT</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary btn-select-plan" data-plan="individual">
+            Adquirir Individual (180 BOB) vía QR Simple
+          </button>
+        </article>
+
+        <article class="plan-card featured">
+          <div>
+            <h3 class="plan-name">Estudio Contable Multi-NIT</h3>
+            <p class="plan-price">350 BOB <span>pago único</span></p>
+            <ul class="plan-features" style="margin-top:12px;">
+              <li>Licencia para todo tu estudio contable y múltiples NITs de clientes</li>
+              <li>Automatización CLI por carpetas mensuales (<code>--input</code>, <code>--nit</code>, <code>--period</code>)</li>
+              <li>Soporte por correo para ajuste de plantillas RCV / Form. 110 del estudio</li>
+              <li>Pago directo en Bolivianos con QR Simple (Takenos / Meru)</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-amber btn-select-plan" data-plan="estudio">
+            Adquirir Estudio Contable (350 BOB) vía QR Simple
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>SIATGuard Bolivia v1.0.0</strong> — Software independiente de apoyo contable offline. No afiliado al SIN.</span>
+      <span>Contacto oficial: <a href="mailto:silvajhonpro1997@gmail.com?subject=Licencia%20SIATGuard%20Bolivia%20QR%20Simple">silvajhonpro1997@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <!-- Modal Licencia QR Simple -->
+  <div id="license-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="license-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-top">
+        <h2 id="modal-title">Licencia SIATGuard Bolivia — QR Simple (Takenos / Meru)</h2>
+        <button type="button" id="btn-close-modal" class="modal-close" aria-label="Cerrar ventana">&times;</button>
+      </div>
+
+      <p style="margin:0 0 10px;color:var(--ink-secondary);">
+        Selecciona tu licencia de pago único en Bolivianos (sin suscripciones ni comisiones bancarias):
+      </p>
+
+      <div class="plan-selector" role="radiogroup" aria-label="Seleccionar tipo de licencia">
+        <label class="plan-option">
+          <input type="radio" name="license-plan" value="individual" checked>
+          <span>Individual — 180 BOB</span>
+        </label>
+        <label class="plan-option">
+          <input type="radio" name="license-plan" value="estudio">
+          <span>Estudio Multi-NIT — 350 BOB</span>
+        </label>
+      </div>
+
+      <ol class="qr-steps">
+        <li>Haz clic en <strong>“Solicitar QR Simple por Correo”</strong> abajo (se abrirá tu correo hacia <code>silvajhonpro1997@gmail.com</code> con el plan elegido).</li>
+        <li>Recibirás el código <strong>QR Simple Bolivia (Takenos / Meru)</strong> válido para cualquier banco o billetera móvil en Bolivia por <strong id="modal-price-label">180 BOB</strong>.</li>
+        <li>Tras confirmar tu comprobante QR Simple, recibirás el paquete completo offline (Web portable + CLI + guía rápida en PDF/MD).</li>
+      </ol>
+
+      <p style="margin:0;font-size:0.875rem;color:var(--ink-muted);">
+        Nota de transparencia: Canal oficial único vía correo electrónico <code>silvajhonpro1997@gmail.com</code>.
+      </p>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cerrar</button>
+        <a id="btn-mailto-license" class="btn btn-success" href="mailto:silvajhonpro1997@gmail.com?subject=Licencia%20SIATGuard%20Bolivia%20QR%20Simple">
+          Solicitar QR Simple por Correo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./siatEngine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var engine = window.SIATGuard;
+      var esc = engine.escapeHtml;
+
+      var state = {
+        entries: [],
+        batchResult: null,
+        filter: 'all',
+        search: '',
+        lastTriggerEl: null
+      };
+
+      var elFileInput = document.getElementById('xml-file-input');
+      var elDropzone = document.getElementById('dropzone');
+      var elBtnPick = document.getElementById('btn-pick-files');
+      var elBtnClear = document.getElementById('btn-clear-batch');
+      var elBtnDemo = document.getElementById('btn-load-demo');
+
+      var elTargetNit = document.getElementById('input-target-nit');
+      var elPeriod = document.getElementById('input-period');
+      var elForm110Date = document.getElementById('input-form110-date');
+      var elCsvSep = document.getElementById('select-csv-sep');
+
+      var elLiveStatus = document.getElementById('live-status');
+      var elTbody = document.getElementById('invoice-tbody');
+      var elSearch = document.getElementById('input-search');
+      var elFilterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+
+      var elBtnExportRcv = document.getElementById('btn-export-rcv');
+      var elBtnExportForm110 = document.getElementById('btn-export-form110');
+      var elBtnExportExcel = document.getElementById('btn-export-excel');
+
+      // KPIs
+      var elKpiTotalCount = document.getElementById('kpi-total-count');
+      var elKpiCountsSub = document.getElementById('kpi-counts-sub');
+      var elKpiRcvTotal = document.getElementById('kpi-rcv-total');
+      var elKpiRcvSub = document.getElementById('kpi-rcv-sub');
+      var elKpiRcvBase = document.getElementById('kpi-rcv-base');
+      var elKpiRcvCf = document.getElementById('kpi-rcv-cf');
+      var elKpiDupSub = document.getElementById('kpi-dup-sub');
+      var elKpiF110Cf = document.getElementById('kpi-f110-cf');
+      var elKpiF110Sub = document.getElementById('kpi-f110-sub');
+
+      // Modal elements
+      var elModalBackdrop = document.getElementById('license-modal-backdrop');
+      var elModal = document.getElementById('license-modal');
+      var elBtnOpenTop = document.getElementById('btn-open-license-top');
+      var elBtnCloseModal = document.getElementById('btn-close-modal');
+      var elBtnCancelModal = document.getElementById('btn-cancel-modal');
+      var elModalPriceLabel = document.getElementById('modal-price-label');
+      var elMailtoLicense = document.getElementById('btn-mailto-license');
+      var elPlanRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="license-plan"]'));
+
+      // Default reference date = today in Bolivia
+      elForm110Date.value = engine.getTodayBoliviaIsoDate();
+
+      function announce(msg) {
+        elLiveStatus.textContent = msg;
+      }
+
+      function getCurrentOptions() {
+        return {
+          targetNit: elTargetNit.value.trim(),
+          period: elPeriod.value.trim(),
+          form110Date: elForm110Date.value.trim() || engine.getTodayBoliviaIsoDate()
+        };
+      }
+
+      function runValidationAndRender(announcementText) {
+        if (state.entries.length === 0) {
+          state.batchResult = null;
+          renderEmpty();
+          if (announcementText) announce(announcementText);
+          return;
+        }
+        state.batchResult = engine.validateBatch(state.entries, getCurrentOptions());
+        renderSummary();
+        renderTable();
+        if (announcementText) {
+          announce(announcementText);
+        }
+      }
+
+      function renderEmpty() {
+        elBtnClear.disabled = true;
+        elBtnExportRcv.disabled = true;
+        elBtnExportForm110.disabled = true;
+        elBtnExportExcel.disabled = true;
+
+        elKpiTotalCount.textContent = '0';
+        elKpiCountsSub.textContent = '0 válidas · 0 alertas · 0 rechazadas';
+        elKpiRcvTotal.textContent = 'Bs 0.00';
+        elKpiRcvSub.textContent = '0 válidas para RCV';
+        elKpiRcvBase.textContent = 'Bs 0.00';
+        elKpiRcvCf.textContent = 'Bs 0.00';
+        elKpiDupSub.textContent = '0 grupos de CUF duplicados';
+        elKpiF110Cf.textContent = 'Bs 0.00';
+        elKpiF110Sub.textContent = '0 vigentes · 0 vencidas (>120d)';
+
+        elFilterButtons[0].textContent = 'Todas (0)';
+        elFilterButtons[1].textContent = 'Válidas (0)';
+        elFilterButtons[2].textContent = 'Con Alertas / Rechazadas (0)';
+
+        elTbody.innerHTML =
+          '<tr><td colspan="10" class="empty-state">Aún no cargaste archivos XML. Haz clic en <strong>“Cargar 6 Facturas XML SIAT de Prueba (con alertas reales)”</strong> o arrastra tus XML aquí arriba.</td></tr>';
+      }
+
+      function renderSummary() {
+        var s = state.batchResult.summary;
+        var rcv = s.rcv;
+        var f110 = s.form110;
+
+        elBtnClear.disabled = false;
+        elBtnExportRcv.disabled = false;
+        elBtnExportForm110.disabled = false;
+        elBtnExportExcel.disabled = false;
+
+        elKpiTotalCount.textContent = String(s.totalFacturas);
+        elKpiCountsSub.textContent =
+          s.validasGeneral +
+          ' válidas · ' +
+          s.conAdvertencias +
+          ' alertas · ' +
+          s.rechazadasGeneral +
+          ' rechazadas';
+
+        elKpiRcvTotal.textContent = 'Bs ' + engine.formatMoney(rcv.totalCompraValida);
+        elKpiRcvSub.textContent = rcv.validCount + ' válidas · ' + rcv.invalidCount + ' observadas';
+        elKpiRcvBase.textContent = 'Bs ' + engine.formatMoney(rcv.totalBaseCreditoFiscal);
+        elKpiRcvCf.textContent = 'Bs ' + engine.formatMoney(rcv.totalCreditoFiscal13);
+        elKpiDupSub.textContent = s.duplicateCufCount + ' grupo(s) CUF duplicado';
+        elKpiF110Cf.textContent = 'Bs ' + engine.formatMoney(f110.creditoFiscal13Neto);
+        elKpiF110Sub.textContent =
+          f110.validCount + ' vigentes · ' + f110.expired120Count + ' vencidas (>120d)';
+
+        elFilterButtons[0].textContent = 'Todas (' + s.totalFacturas + ')';
+        elFilterButtons[1].textContent = 'Válidas (' + s.validasGeneral + ')';
+        elFilterButtons[2].textContent =
+          'Con Alertas / Rechazadas (' + (s.conAdvertencias + s.rechazadasGeneral) + ')';
+      }
+
+      function renderTable() {
+        var list = state.batchResult ? state.batchResult.invoices : [];
+        var q = state.search.trim().toLowerCase();
+
+        var filtered = list.filter(function (inv) {
+          if (state.filter === 'valid' && inv.estadoGeneral !== 'VALIDA') return false;
+          if (state.filter === 'alerts' && inv.estadoGeneral === 'VALIDA') return false;
+          if (q) {
+            var haystack = [
+              inv.fileName,
+              inv.nitEmisor,
+              inv.razonSocialEmisor,
+              inv.numeroFactura,
+              inv.cuf,
+              inv.numeroDocumento,
+              inv.nombreRazonSocial
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          elTbody.innerHTML =
+            '<tr><td colspan="10" class="empty-state">Ninguna factura coincide con el filtro actual.</td></tr>';
+          return;
+        }
+
+        var rowsHtml = filtered
+          .map(function (inv) {
+            var badgeClass =
+              inv.estadoGeneral === 'VALIDA'
+                ? 'badge-valid'
+                : inv.estadoGeneral === 'ADVERTENCIA'
+                ? 'badge-warn'
+                : 'badge-error';
+
+            var statusLabel =
+              inv.estadoGeneral === 'VALIDA'
+                ? 'VÁLIDA'
+                : inv.estadoGeneral === 'ADVERTENCIA'
+                ? 'ADVERTENCIA'
+                : 'RECHAZADA';
+
+            var fechaText =
+              inv.fechaInfo && inv.fechaInfo.valid
+                ? inv.fechaInfo.formattedDMY
+                : inv.fechaEmision || 'Sin fecha';
+
+            var ageText =
+              inv.daysAge !== null && inv.daysAge !== undefined
+                ? inv.daysAge + ' días Form. 110'
+                : 'Edad n/d';
+
+            var tasasExento = engine.round2(inv.tasasIceIehd + inv.exentoTasaCero);
+
+            var alertsHtml = '';
+            if (inv.alerts.length > 0) {
+              alertsHtml =
+                '<ul class="alert-list">' +
+                inv.alerts
+                  .map(function (al) {
+                    var cls = al.severity === 'error' ? 'is-error' : 'is-warning';
+                    return (
+                      '<li class="alert-item ' +
+                      cls +
+                      '"><strong>' +
+                      esc(al.code) +
+                      ':</strong> ' +
+                      esc(al.message) +
+                      '</li>'
+                    );
+                  })
+                  .join('') +
+                '</ul>';
+            } else {
+              alertsHtml = '<span class="meta-sub">Cumple validaciones RCV y Form. 110</span>';
+            }
+
+            var cufShort = inv.cuf
+              ? inv.cuf.length > 26
+                ? inv.cuf.slice(0, 14) + '…' + inv.cuf.slice(-10)
+                : inv.cuf
+              : '(vacío)';
+
+            return (
+              '<tr class="' +
+              (inv.estadoGeneral === 'RECHAZADA' ? 'row-rejected' : '') +
+              '">' +
+              '<td class="num"><strong>' +
+              esc(inv.rowNumber) +
+              '</strong></td>' +
+              '<td><strong>' +
+              esc(inv.fileName) +
+              '</strong><span class="meta-sub">' +
+              esc(inv.modalidad) +
+              '</span></td>' +
+              '<td><span class="mono">NIT ' +
+              esc(inv.nitEmisor || '-') +
+              '</span><br>' +
+              esc(inv.razonSocialEmisor || '(sin razón social)') +
+              '</td>' +
+              '<td><strong>N° ' +
+              esc(inv.numeroFactura || '-') +
+              '</strong><span class="meta-sub">' +
+              esc(fechaText) +
+              ' · ' +
+              esc(ageText) +
+              '</span></td>' +
+              '<td><div class="cuf-cell" title="' +
+              esc(inv.cuf) +
+              '">' +
+              esc(cufShort) +
+              '</div><span class="meta-sub">Comprador: ' +
+              esc(inv.numeroDocumento || '-') +
+              (inv.complemento ? '-' + esc(inv.complemento) : '') +
+              '</span></td>' +
+              '<td class="num">' +
+              esc(engine.formatMoney(Number.isFinite(inv.montoTotal) ? inv.montoTotal : 0)) +
+              '</td>' +
+              '<td class="num">' +
+              esc(engine.formatMoney(tasasExento)) +
+              '</td>' +
+              '<td class="num">' +
+              esc(
+                engine.formatMoney(
+                  Number.isFinite(inv.montoTotalSujetoIva) ? inv.montoTotalSujetoIva : 0
+                )
+              ) +
+              '</td>' +
+              '<td class="num"><strong>' +
+              esc(engine.formatMoney(inv.creditoFiscal)) +
+              '</strong></td>' +
+              '<td><span class="badge ' +
+              badgeClass +
+              '">' +
+              statusLabel +
+              '</span>' +
+              alertsHtml +
+              '</td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+
+        elTbody.innerHTML = rowsHtml;
+      }
+
+      function readFilesAsBatch(fileList) {
+        var files = Array.prototype.slice.call(fileList || []);
+        if (files.length === 0) return;
+
+        var readers = files.map(function (file) {
+          return new Promise(function (resolve) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              resolve({ fileName: file.name, xml: String(reader.result || '') });
+            };
+            reader.onerror = function () {
+              resolve({ fileName: file.name, xml: '' });
+            };
+            reader.readAsText(file, 'UTF-8');
+          });
+        });
+
+        Promise.all(readers).then(function (loaded) {
+          state.entries = loaded;
+          runValidationAndRender(
+            'Se analizaron ' +
+              loaded.length +
+              ' archivo(s) XML localmente en tu navegador (0 bytes enviados a internet).'
+          );
+        });
+      }
+
+      function downloadTextFile(filename, content, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+      }
+
+      // Events: File Picker & Drag/Drop
+      elBtnPick.addEventListener('click', function () {
+        elFileInput.click();
+      });
+
+      elFileInput.addEventListener('change', function (e) {
+        readFilesAsBatch(e.target.files);
+        elFileInput.value = '';
+      });
+
+      elDropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        elDropzone.classList.add('is-dragover');
+      });
+
+      elDropzone.addEventListener('dragleave', function () {
+        elDropzone.classList.remove('is-dragover');
+      });
+
+      elDropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        elDropzone.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files) {
+          readFilesAsBatch(e.dataTransfer.files);
+        }
+      });
+
+      elBtnClear.addEventListener('click', function () {
+        state.entries = [];
+        state.search = '';
+        elSearch.value = '';
+        runValidationAndRender('Lote limpiado. Listo para cargar nuevos XML.');
+      });
+
+      // Events: 1-Click Demo
+      elBtnDemo.addEventListener('click', function () {
+        var demo = engine.getDemoInvoices();
+        elTargetNit.value = demo.defaultConfig.targetNit;
+        elPeriod.value = demo.defaultConfig.period;
+        elForm110Date.value = demo.defaultConfig.form110Date;
+        state.entries = demo.files.slice();
+        state.filter = 'all';
+        elFilterButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+        });
+        runValidationAndRender();
+        if (state.batchResult) {
+          var ds = state.batchResult.summary;
+          announce(
+            'Lote demo cargado: ' +
+              ds.totalFacturas +
+              ' facturas XML SIAT analizadas (Crédito Fiscal válido RCV: Bs ' +
+              engine.formatMoney(ds.rcv.totalCreditoFiscal13) +
+              ', ' +
+              (ds.conAdvertencias + ds.rechazadasGeneral) +
+              ' alerta(s)/rechazo(s) detectados).'
+          );
+        }
+      });
+
+      // Events: Real-time parameter changes
+      [elTargetNit, elPeriod, elForm110Date].forEach(function (input) {
+        input.addEventListener('input', function () {
+          if (state.entries.length > 0) {
+            runValidationAndRender('Parámetros fiscales actualizados y lote revalidado.');
+          }
+        });
+      });
+
+      // Events: Filter & Search
+      elFilterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filter = btn.getAttribute('data-filter') || 'all';
+          elFilterButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (state.batchResult) renderTable();
+        });
+      });
+
+      elSearch.addEventListener('input', function () {
+        state.search = elSearch.value;
+        if (state.batchResult) renderTable();
+      });
+
+      // Events: Exports
+      elBtnExportRcv.addEventListener('click', function () {
+        if (!state.batchResult) return;
+        var sep = elCsvSep.value;
+        var tag = (elPeriod.value.trim() || 'lote').replace(/[^a-zA-Z0-9_-]/g, '');
+        var csv = engine.exportRcvCsv(state.batchResult, { delimiter: sep });
+        downloadTextFile('SIATGuard_RCV_' + tag + '.csv', csv, 'text/csv;charset=utf-8;');
+        announce('Exportado CSV Oficial SIAT (RCV) con separador "' + sep + '".');
+      });
+
+      elBtnExportForm110.addEventListener('click', function () {
+        if (!state.batchResult) return;
+        var sep = elCsvSep.value;
+        var dateTag = (elForm110Date.value.trim() || 'hoy').replace(/[^a-zA-Z0-9_-]/g, '');
+        var csv = engine.exportForm110Csv(state.batchResult, { delimiter: sep });
+        downloadTextFile('SIATGuard_Form110_' + dateTag + '.csv', csv, 'text/csv;charset=utf-8;');
+        announce('Exportada Planilla RC-IVA Formulario 110.');
+      });
+
+      elBtnExportExcel.addEventListener('click', function () {
+        if (!state.batchResult) return;
+        var tag = (elPeriod.value.trim() || 'lote').replace(/[^a-zA-Z0-9_-]/g, '');
+        var xls = engine.exportExcelSpreadsheetML(state.batchResult);
+        downloadTextFile(
+          'SIATGuard_Libro_SIAT_' + tag + '.xls',
+          xls,
+          'application/vnd.ms-excel;charset=utf-8;'
+        );
+        announce('Exportado Libro Excel (.xls) de 3 hojas listo para Excel y LibreOffice Calc.');
+      });
+
+      // Modal logic with accessible focus management
+      function syncModalPlan(planKey) {
+        var isEstudio = planKey === 'estudio';
+        elPlanRadios.forEach(function (r) {
+          r.checked = r.value === (isEstudio ? 'estudio' : 'individual');
+        });
+        elModalPriceLabel.textContent = isEstudio ? '350 BOB (Estudio Contable Multi-NIT)' : '180 BOB (Individual)';
+        var bodyText = isEstudio
+          ? 'Hola, quiero adquirir la Licencia Estudio Contable Multi-NIT de SIATGuard Bolivia (350 BOB pago único) vía QR Simple (Takenos/Meru). Por favor envíenme el QR Simple.'
+          : 'Hola, quiero adquirir la Licencia Pro Individual de SIATGuard Bolivia (180 BOB pago único) vía QR Simple (Takenos/Meru). Por favor envíenme el QR Simple.';
+        elMailtoLicense.href =
+          'mailto:silvajhonpro1997@gmail.com?subject=' +
+          encodeURIComponent('Licencia SIATGuard Bolivia QR Simple') +
+          '&body=' +
+          encodeURIComponent(bodyText);
+      }
+
+      function openModal(planKey, triggerEl) {
+        state.lastTriggerEl = triggerEl || document.activeElement;
+        syncModalPlan(planKey || 'individual');
+        elModalBackdrop.hidden = false;
+        elBtnCloseModal.focus();
+      }
+
+      function closeModal() {
+        elModalBackdrop.hidden = true;
+        if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === 'function') {
+          state.lastTriggerEl.focus();
+        }
+      }
+
+      elBtnOpenTop.addEventListener('click', function () {
+        openModal('individual', elBtnOpenTop);
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('.btn-select-plan')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-plan'), btn);
+        });
+      });
+
+      elPlanRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (radio.checked) syncModalPlan(radio.value);
+        });
+      });
+
+      elBtnCloseModal.addEventListener('click', closeModal);
+      elBtnCancelModal.addEventListener('click', closeModal);
+
+      elModalBackdrop.addEventListener('click', function (e) {
+        if (e.target === elModalBackdrop) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!elModalBackdrop.hidden && e.key === 'Escape') {
+          e.preventDefault();
+          closeModal();
+        }
+      });
+
+      elModal.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var focusable = Array.prototype.slice.call(
+          elModal.querySelectorAll('button, a[href], input[type="radio"]')
+        );
+        if (focusable.length === 0) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

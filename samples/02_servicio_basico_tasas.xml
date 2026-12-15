@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<facturaElectronicaServicioBasico xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <cabecera>
+    <nitEmisor>1028375029</nitEmisor>
+    <razonSocialEmisor>DISTRIBUIDORA ELECTRICA &amp; SERVICIOS DEL ORIENTE R.L.</razonSocialEmisor>
+    <municipio>Santa Cruz de la Sierra</municipio>
+    <numeroFactura>90421</numeroFactura>
+    <cuf>2B3C4D5E6F708192A3B4C5D6E7F8091A2B3C4D5E6F708192A30002</cuf>
+    <cufd>C202938475610293847561029385</cufd>
+    <fechaEmision>2026-12-06T08:42:00.120</fechaEmision>
+    <nombreRazonSocial>COMERCIAL ALTIPLANO S.R.L.</nombreRazonSocial>
+    <codigoTipoDocumentoIdentidad>5</codigoTipoDocumentoIdentidad>
+    <numeroDocumento>4892103017</numeroDocumento>
+    <complemento xsi:nil="true"/>
+    <tasaAseo>22.50</tasaAseo>
+    <tasaAlumbrado>13.00</tasaAlumbrado>
+    <montoTotal>385.50</montoTotal>
+    <montoTotalSujetoIva>350.00</montoTotalSujetoIva>
+    <montoGiftCard>0</montoGiftCard>
+    <descuentoAdicional>0</descuentoAdicional>
+    <codigoExcepcion>0</codigoExcepcion>
+  </cabecera>
+  <detalle>
+    <descripcion>CONSUMO ENERGIA ELECTRICA NOVIEMBRE</descripcion>
+    <subTotal>350.00</subTotal>
+  </detalle>
+</facturaElectronicaServicioBasico>

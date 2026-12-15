@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<facturaComputarizadaCompraVenta xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <cabecera>
+    <nitEmisor>4059182018</nitEmisor>
+    <razonSocialEmisor>LIBRERIA Y PAPELERIA SUCRE S.R.L.</razonSocialEmisor>
+    <numeroFactura>5104</numeroFactura>
+    <cuf>6F708192A3B4C5D6E7F8091A2B3C4D5E6F708192A3B4C5D6E7F80006</cuf>
+    <cufd>F602938475610293847561029389</cufd>
+    <fechaEmision>2026-07-10T09:12:40.000</fechaEmision>
+    <nombreRazonSocial>COMERCIAL ALTIPLANO S.R.L.</nombreRazonSocial>
+    <codigoTipoDocumentoIdentidad>5</codigoTipoDocumentoIdentidad>
+    <numeroDocumento>4892103017</numeroDocumento>
+    <montoTotal>640.00</montoTotal>
+    <montoTotalSujetoIva>640.00</montoTotalSujetoIva>
+    <descuentoAdicional>0</descuentoAdicional>
+    <codigoExcepcion>0</codigoExcepcion>
+  </cabecera>
+</facturaComputarizadaCompraVenta>
