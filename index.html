@@ -729,6 +729,38 @@
       line-height: 1.6;
     }
 
+    .plan-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .usdt-rail-note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .usdt-rail-note p {
+      margin: 0 0 6px;
+    }
+
+    .usdt-rail-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mono-wrap {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+      word-break: break-all;
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -896,7 +928,7 @@
         </div>
         <div class="header-actions">
           <button type="button" id="btn-open-license-top" class="btn btn-outline-light">
-            Licencia Pro / Estudio (QR Simple)
+            Licencia Pro / Estudio (QR Simple / USDT)
           </button>
         </div>
       </div>
@@ -1077,9 +1109,9 @@
     <section class="license-section" aria-labelledby="heading-license">
       <div class="license-header">
         <div>
-          <h2 id="heading-license" class="panel-title">Licencia Pro / Estudio Contable — Pago Único vía QR Simple Bolivia</h2>
+          <h2 id="heading-license" class="panel-title">Licencia Pro / Estudio Contable — QR Simple Bolivia o USDT (BEP20)</h2>
           <p class="panel-desc" style="margin-bottom:0;">
-            ¿Llevas contabilidad de empresas o múltiples NITs? Adquiere el paquete instalable offline (Web + CLI Windows/Mac/Linux) sin mensualidades mediante QR Simple en Takenos o Meru (0% comisión).
+            ¿Llevas contabilidad de empresas o múltiples NITs? Adquiere el paquete instalable offline (Web + CLI Windows/Mac/Linux) sin mensualidades mediante <strong>QR Simple Bolivia</strong> (Takenos / Meru, 0% comisión) o <strong>Pago Directo en USDT (BEP20 — BNB Smart Chain, 0% comisión)</strong>.
           </p>
         </div>
       </div>
@@ -1088,7 +1120,7 @@
         <article class="plan-card">
           <div>
             <h3 class="plan-name">Licencia Pro Individual</h3>
-            <p class="plan-price">180 BOB <span>pago único</span></p>
+            <p class="plan-price">180 BOB <span>pago único · o 25 USDT BEP20</span></p>
             <ul class="plan-features" style="margin-top:12px;">
               <li>Uso ilimitado 100% offline para un contador o contribuyente</li>
               <li>Paquete CLI local (<code>siatguard</code>) + versión web portable sin internet</li>
@@ -1096,26 +1128,42 @@
               <li>Actualizaciones v1.x ante cambios de formato SIN/SIAT</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-primary btn-select-plan" data-plan="individual">
-            Adquirir Individual (180 BOB) vía QR Simple
-          </button>
+          <div class="plan-actions">
+            <button type="button" class="btn btn-primary btn-select-plan" data-plan="individual">
+              Adquirir Individual (180 BOB) vía QR Simple
+            </button>
+            <a class="btn btn-secondary" href="https://jhon-anti.github.io/pay/?sku=siatguard-pro&amp;amount=25&amp;lang=es">
+              Pagar Directo: 25 USDT (BEP20)
+            </a>
+          </div>
         </article>
 
         <article class="plan-card featured">
           <div>
             <h3 class="plan-name">Estudio Contable Multi-NIT</h3>
-            <p class="plan-price">350 BOB <span>pago único</span></p>
+            <p class="plan-price">350 BOB <span>pago único · o 49 USDT BEP20</span></p>
             <ul class="plan-features" style="margin-top:12px;">
               <li>Licencia para todo tu estudio contable y múltiples NITs de clientes</li>
               <li>Automatización CLI por carpetas mensuales (<code>--input</code>, <code>--nit</code>, <code>--period</code>)</li>
               <li>Soporte por correo para ajuste de plantillas RCV / Form. 110 del estudio</li>
-              <li>Pago directo en Bolivianos con QR Simple (Takenos / Meru)</li>
+              <li>Pago directo en Bolivianos con QR Simple o USDT (BEP20)</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-amber btn-select-plan" data-plan="estudio">
-            Adquirir Estudio Contable (350 BOB) vía QR Simple
-          </button>
+          <div class="plan-actions">
+            <button type="button" class="btn btn-amber btn-select-plan" data-plan="estudio">
+              Adquirir Estudio Contable (350 BOB) vía QR Simple
+            </button>
+            <a class="btn btn-secondary" href="https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amp;amount=49&amp;lang=es">
+              Pagar Directo: 49 USDT (BEP20)
+            </a>
+          </div>
         </article>
+      </div>
+
+      <div class="usdt-rail-note" role="note" aria-label="Datos de Pago Directo en USDT BEP20">
+        <p><strong>Pago Directo en USDT (BEP20 — BNB Smart Chain, 0% comisión)</strong> · Portal: <a href="https://jhon-anti.github.io/pay/?lang=es">https://jhon-anti.github.io/pay/</a></p>
+        <p>Wallet receptora (<strong>red BNB Smart Chain / BEP20 únicamente</strong> — no enviar por TRC20 ni ERC20): <code class="mono-wrap">0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b</code></p>
+        <p>Contrato oficial USDT BSC (18 decimales): <code class="mono-wrap">0x55d398326f99059fF775485246999027B3197955</code></p>
       </div>
     </section>
   </main>
@@ -1127,33 +1175,33 @@
     </div>
   </footer>
 
-  <!-- Modal Licencia QR Simple -->
+  <!-- Modal Licencia QR Simple / USDT BEP20 -->
   <div id="license-modal-backdrop" class="modal-backdrop" hidden>
     <div id="license-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
       <div class="modal-top">
-        <h2 id="modal-title">Licencia SIATGuard Bolivia — QR Simple (Takenos / Meru)</h2>
+        <h2 id="modal-title">Licencia SIATGuard Bolivia — QR Simple o USDT (BEP20)</h2>
         <button type="button" id="btn-close-modal" class="modal-close" aria-label="Cerrar ventana">&times;</button>
       </div>
 
       <p style="margin:0 0 10px;color:var(--ink-secondary);">
-        Selecciona tu licencia de pago único en Bolivianos (sin suscripciones ni comisiones bancarias):
+        Selecciona tu licencia de pago único (QR Simple en Bolivianos o USDT BEP20 en BNB Smart Chain, 0% comisión):
       </p>
 
       <div class="plan-selector" role="radiogroup" aria-label="Seleccionar tipo de licencia">
         <label class="plan-option">
           <input type="radio" name="license-plan" value="individual" checked>
-          <span>Individual — 180 BOB</span>
+          <span>Individual — 180 BOB / 25 USDT</span>
         </label>
         <label class="plan-option">
           <input type="radio" name="license-plan" value="estudio">
-          <span>Estudio Multi-NIT — 350 BOB</span>
+          <span>Estudio Multi-NIT — 350 BOB / 49 USDT</span>
         </label>
       </div>
 
       <ol class="qr-steps">
-        <li>Haz clic en <strong>“Solicitar QR Simple por Correo”</strong> abajo (se abrirá tu correo hacia <code>silvajhonpro1997@gmail.com</code> con el plan elegido).</li>
-        <li>Recibirás el código <strong>QR Simple Bolivia (Takenos / Meru)</strong> válido para cualquier banco o billetera móvil en Bolivia por <strong id="modal-price-label">180 BOB</strong>.</li>
-        <li>Tras confirmar tu comprobante QR Simple, recibirás el paquete completo offline (Web portable + CLI + guía rápida en PDF/MD).</li>
+        <li><strong>Opción A (QR Simple Bolivia):</strong> Haz clic en <strong>“Solicitar QR Simple por Correo”</strong> abajo (se abrirá tu correo hacia <code>silvajhonpro1997@gmail.com</code> con el plan elegido) y paga <strong id="modal-price-label">180 BOB</strong>.</li>
+        <li><strong>Opción B (Pago Directo USDT BEP20):</strong> Usa el botón <strong>“Pagar 25 / 49 USDT (BEP20)”</strong> para ir al checkout en <a href="https://jhon-anti.github.io/pay/?lang=es">jhon-anti.github.io/pay/</a> (wallet exclusiva BNB Smart Chain / BEP20: <code class="mono-wrap">0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b</code>).</li>
+        <li>Tras confirmar tu comprobante QR Simple o hash BEP20, recibirás el paquete completo offline (Web portable + CLI + guía rápida en PDF/MD).</li>
       </ol>
 
       <p style="margin:0;font-size:0.875rem;color:var(--ink-muted);">
@@ -1162,6 +1210,9 @@
 
       <div class="modal-footer">
         <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cerrar</button>
+        <a id="btn-usdt-license" class="btn btn-primary" href="https://jhon-anti.github.io/pay/?sku=siatguard-pro&amp;amount=25&amp;lang=es">
+          Pagar 25 USDT (BEP20)
+        </a>
         <a id="btn-mailto-license" class="btn btn-success" href="mailto:silvajhonpro1997@gmail.com?subject=Licencia%20SIATGuard%20Bolivia%20QR%20Simple">
           Solicitar QR Simple por Correo
         </a>
@@ -1223,6 +1274,7 @@
       var elBtnCloseModal = document.getElementById('btn-close-modal');
       var elBtnCancelModal = document.getElementById('btn-cancel-modal');
       var elModalPriceLabel = document.getElementById('modal-price-label');
+      var elUsdtLicense = document.getElementById('btn-usdt-license');
       var elMailtoLicense = document.getElementById('btn-mailto-license');
       var elPlanRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="license-plan"]'));
 
@@ -1628,6 +1680,10 @@
           r.checked = r.value === (isEstudio ? 'estudio' : 'individual');
         });
         elModalPriceLabel.textContent = isEstudio ? '350 BOB (Estudio Contable Multi-NIT)' : '180 BOB (Individual)';
+        elUsdtLicense.href = isEstudio
+          ? 'https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es'
+          : 'https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es';
+        elUsdtLicense.textContent = isEstudio ? 'Pagar 49 USDT (BEP20)' : 'Pagar 25 USDT (BEP20)';
         var bodyText = isEstudio
           ? 'Hola, quiero adquirir la Licencia Estudio Contable Multi-NIT de SIATGuard Bolivia (350 BOB pago único) vía QR Simple (Takenos/Meru). Por favor envíenme el QR Simple.'
           : 'Hola, quiero adquirir la Licencia Pro Individual de SIATGuard Bolivia (180 BOB pago único) vía QR Simple (Takenos/Meru). Por favor envíenme el QR Simple.';
