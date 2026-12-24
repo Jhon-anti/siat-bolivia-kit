@@ -119,6 +119,9 @@ mode1_bolivia_siat/
 - **Licencia Pro Individual**: `180 BOB` pago único (uso offline ilimitado Web portable + CLI + actualizaciones v1.x).
 - **Licencia Estudio Contable Multi-NIT**: `350 BOB` pago único (múltiples NITs de clientes + automatización por carpetas + soporte de configuración de plantillas).
 - **Pago directo en Bolivia**: **QR Simple (Takenos / Meru — 0% comisión)**.
+- **Pago internacional Web3 (USDT BNB Smart Chain / BEP-20)**:
+  - [Estudio Contable (35 USDT BEP-20)](https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=35&lang=es)
+  - [Corporativo Multi-NIT + Configuración (200 USDT BEP-20)](https://jhon-anti.github.io/pay/?sku=siatguard-corp&amount=200&lang=es)
 - **Contacto oficial**: `silvajhonpro1997@gmail.com`
 
 ---
