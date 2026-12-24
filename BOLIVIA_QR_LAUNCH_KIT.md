@@ -12,6 +12,19 @@
 
 *(Con 13 ventas puras del plan Individual de 180 BOB = `2,340 BOB`, o una mezcla realista de 10 individuales + 3 estudios = `2,850 BOB`, superas cómodamente los `$200+ USD` directos en tu cuenta digital Takenos/Meru).*
 
+## Pago Directo en USDT (BEP20 — BNB Smart Chain, 0% comisión)
+
+Para clientes en Bolivia o el exterior que prefieren pagar al instante desde Binance / MetaMask / Trust Wallet sin pasar por correo previo, mantener este riel activo junto a **QR Simple Bolivia (180 BOB / 350 BOB)**:
+
+| Plan | Precio QR Simple | Precio USDT (BEP20) | Link de Checkout Directo |
+| :--- | :---: | :---: | :--- |
+| **Pro Individual** | `180 BOB` | **`25 USDT`** | `https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es` |
+| **Estudio Contable Multi-NIT** | `350 BOB` | **`49 USDT`** | `https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es` |
+
+- **Portal directo de pago**: `https://jhon-anti.github.io/pay/`
+- **Wallet receptora oficial**: `0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b` *(red **BNB Smart Chain / BEP20 únicamente** — no enviar por TRC20, ERC20 u otras redes).*
+- **Contrato oficial USDT BSC (`18` decimales)**: `0x55d398326f99059fF775485246999027B3197955`
+
 ---
 
 ## 1. Copy para Facebook Marketplace Bolivia (La Paz / Santa Cruz / Cochabamba)
@@ -41,10 +54,15 @@ PRUÉBALO GRATIS SIN REGISTRO EN TU NAVEGADOR (tiene botón con 6 facturas XML d
 👉 https://jhon-anti.github.io/siat-bolivia-kit/
 
 Planes pago único (sin mensualidades):
-• Licencia Pro Individual: 180 Bs
-• Estudio Contable Multi-NIT (múltiples clientes + CLI automático): 350 Bs
+• Licencia Pro Individual: 180 Bs (QR Simple) o 25 USDT (BEP20)
+• Estudio Contable Multi-NIT (múltiples clientes + CLI automático): 350 Bs (QR Simple) o 49 USDT (BEP20)
 
-Pago instantáneo con QR Simple de cualquier banco de Bolivia. Entrega inmediata del paquete offline tras confirmar tu QR.
+Pago instantáneo con QR Simple de cualquier banco de Bolivia o Pago Directo en USDT (BEP20 — BNB Smart Chain, 0% comisión):
+👉 Individual (25 USDT BEP20): https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es
+👉 Estudio Multi-NIT (49 USDT BEP20): https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es
+Wallet BEP20 (solo red BNB Smart Chain): 0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b
+
+Entrega inmediata del paquete offline tras confirmar tu pago.
 Contacto directo por correo: silvajhonpro1997@gmail.com
 ```
 
@@ -67,7 +85,7 @@ Corre directo en tu navegador (desconectado incluso de internet) o por consola l
 Pueden probarlo gratis ahora mismo sin registrarse ni subir sus propios archivos usando el botón "Cargar 6 Facturas XML SIAT de Prueba":
 🔗 https://jhon-anti.github.io/siat-bolivia-kit/
 
-Si les sirve para su estudio contable o quieren el paquete completo portable offline (Web + CLI automático por carpetas de clientes), la licencia de pago único está en 180 Bs (Individual) / 350 Bs (Estudio Multi-NIT) vía QR Simple. Consultas al correo: silvajhonpro1997@gmail.com
+Si les sirve para su estudio contable o quieren el paquete completo portable offline (Web + CLI automático por carpetas de clientes), la licencia de pago único está en 180 Bs / 25 USDT BEP20 (Individual) o 350 Bs / 49 USDT BEP20 (Estudio Multi-NIT) vía QR Simple o pago directo USDT BEP20 (https://jhon-anti.github.io/pay/). Consultas al correo: silvajhonpro1997@gmail.com
 ```
 
 ### Post B — Enfoque Dependientes / Form. 110 RC-IVA (Fin de mes)
@@ -82,12 +100,12 @@ Dejo por acá esta herramienta gratuita y 100% privada (corre localmente en tu n
 Link directo para probar con 6 facturas demo en 1 clic:
 👉 https://jhon-anti.github.io/siat-bolivia-kit/
 
-Para versión instalable offline permanente (180 Bs pago único vía QR Simple): silvajhonpro1997@gmail.com
+Para versión instalable offline permanente (180 Bs pago único vía QR Simple o 25 USDT BEP20 directo en https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es): silvajhonpro1997@gmail.com
 ```
 
 ---
 
-## 3. Guion de Cierre por WhatsApp / Correo con QR Simple (Takenos / Meru — 0% Comisión)
+## 3. Guion de Cierre por WhatsApp / Correo con QR Simple o USDT (BEP20) — 0% Comisión
 
 > **Regla de oro operativa:** Nunca inventar capturas, testimonios falsos ni números telefónicos ficticios. Mantén el proceso transparente, rápido y verificable: deja que el cliente pruebe primero la demo en `https://jhon-anti.github.io/siat-bolivia-kit/`.
 
@@ -99,21 +117,30 @@ Antes de pagar nada, puedes probarlo ahora mismo gratis desde tu compu o celular
 👉 https://jhon-anti.github.io/siat-bolivia-kit/
 
 Si te sirve para tu trabajo diario o estudio contable, la licencia es de PAGO ÚNICO (sin mensualidades):
-1️⃣ Licencia Pro Individual: 180 Bs (paquete offline completo Web + herramienta por carpetas para tu PC).
-2️⃣ Licencia Estudio Contable Multi-NIT: 350 Bs (uso para todos los clientes/NITs de tu estudio + soporte por correo para ajustar columnas o separadores).
+1️⃣ Licencia Pro Individual: 180 Bs (QR Simple) o 25 USDT BEP20 (paquete offline completo Web + herramienta por carpetas para tu PC).
+2️⃣ Licencia Estudio Contable Multi-NIT: 350 Bs (QR Simple) o 49 USDT BEP20 (uso para todos los clientes/NITs de tu estudio + soporte por correo para ajustar columnas o separadores).
 
 ¿Trabajas solo con un NIT/empresa o llevas varios clientes en estudio contable?
 ```
 
-### Paso 2: Envío de QR Simple (Takenos / Meru 0% comisión)
-> En la app de **Takenos** o **Meru**, genera un **QR Simple en BOB** por el monto exacto (`180 BOB` o `350 BOB`) para recibirlo instantáneamente a `0%` de comisión en saldo digital USD.
+### Paso 2: Envío de QR Simple (Takenos / Meru 0% comisión) o Pago Directo USDT (BEP20)
+> En la app de **Takenos** o **Meru**, genera un **QR Simple en BOB** por el monto exacto (`180 BOB` o `350 BOB`) para recibirlo instantáneamente a `0%` de comisión en saldo digital USD. Para clientes que prefieren cripto, comparte el enlace directo de USDT (BEP20 — BNB Smart Chain).
 
 ```text
-¡Perfecto! Te paso los datos para activar tu Licencia [Individual (180 Bs) / Estudio Contable (350 Bs)]:
+¡Perfecto! Te paso las dos opciones (0% comisión) para activar tu Licencia [Individual (180 Bs / 25 USDT) / Estudio Contable (350 Bs / 49 USDT)]:
 
+Opción A — QR Simple Bolivia (BOB):
 1. Escanea el QR Simple adjunto desde cualquier banco o billetera móvil en Bolivia (BNB, Unión, Mercantil, BCP, BISA, Tigo Money, Yape, etc.) por exactamente [180.00 Bs / 350.00 Bs].
 2. Envíame la captura o comprobante por este mismo medio (o al correo silvajhonpro1997@gmail.com).
-3. En cuanto lo verifique (en minutos), te envío el paquete completo offline (archivo HTML portable + CLI automático para Windows/Mac/Linux + guía de uso rápido).
+
+Opción B — Pago Directo en USDT (BEP20 — BNB Smart Chain):
+• Pro Individual (25 USDT BEP20): https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es
+• Estudio Contable Multi-NIT (49 USDT BEP20): https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es
+• Wallet receptora (red BNB Smart Chain / BEP20 únicamente): 0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b
+• Contrato oficial USDT BSC (18 decimales): 0x55d398326f99059fF775485246999027B3197955
+(Envíame el hash/comprobante de la transacción por este medio o a silvajhonpro1997@gmail.com).
+
+En cuanto lo verifique (en minutos), te envío el paquete completo offline (archivo HTML portable + CLI automático para Windows/Mac/Linux + guía de uso rápido).
 ```
 
 ### Paso 3: Entrega Post-Pago (Email / WhatsApp)

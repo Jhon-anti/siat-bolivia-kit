@@ -116,12 +116,14 @@ mode1_bolivia_siat/
 
 ## Licencia Comercial / Estudio Contable y Contacto
 
-- **Licencia Pro Individual**: `180 BOB` pago único (uso offline ilimitado Web portable + CLI + actualizaciones v1.x).
-- **Licencia Estudio Contable Multi-NIT**: `350 BOB` pago único (múltiples NITs de clientes + automatización por carpetas + soporte de configuración de plantillas).
+- **Licencia Pro Individual**: `180 BOB` pago único (`25 USDT BEP20`) — uso offline ilimitado Web portable + CLI + actualizaciones v1.x.
+- **Licencia Estudio Contable Multi-NIT**: `350 BOB` pago único (`49 USDT BEP20`) — múltiples NITs de clientes + automatización por carpetas + soporte de configuración de plantillas.
 - **Pago directo en Bolivia**: **QR Simple (Takenos / Meru — 0% comisión)**.
-- **Pago internacional Web3 (USDT BNB Smart Chain / BEP-20)**:
-  - [Pro Individual (25 USDT BEP-20)](https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es)
-  - [Estudio Contable Multi-NIT (49 USDT BEP-20)](https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es)
+- **Pago Directo en USDT (BEP20 — BNB Smart Chain, 0% comisión)**:
+  - **Pro Individual (`25 USDT BEP20`)**: [https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es](https://jhon-anti.github.io/pay/?sku=siatguard-pro&amount=25&lang=es)
+  - **Estudio Contable Multi-NIT (`49 USDT BEP20`)**: [https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es](https://jhon-anti.github.io/pay/?sku=siatguard-estudio&amount=49&lang=es)
+  - **Wallet receptora (red BNB Smart Chain / BEP20 únicamente)**: `0x61515a25cbb855ff66851c8699fdcaf3b5d5fc5b`
+  - **Contrato oficial USDT BSC (`18` decimales)**: `0x55d398326f99059fF775485246999027B3197955`
 - **Contacto oficial**: `silvajhonpro1997@gmail.com`
 
 ---
